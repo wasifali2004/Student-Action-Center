@@ -27,3 +27,23 @@ npm run dev
 ```
 
 The frontend runs on `http://localhost:5173` by default. Change the API target with `VITE_API_BASE_URL`, for example `VITE_API_BASE_URL=http://localhost:4001 npm run dev`.
+
+## Running Tests
+
+```bash
+# Backend tests
+cd backend && npm run test
+
+# Frontend tests
+cd frontend && npm run test
+```
+
+![Test output](test-output.png)
+
+## Performance & Production Decisions
+
+- In-memory data store: fast reads and no persistence, which is acceptable for this scale; in production this would be replaced with a database.
+- Request IDs: every server error can be traced in logs without exposing internal details to the client.
+- Morgan logging: low overhead request logs give visibility into slow or failing requests in production.
+- Component-level error boundaries: frontend boundaries prevent one broken section from crashing the whole page.
+- No global state library: local React state is enough for a single-page tool with one data source.
