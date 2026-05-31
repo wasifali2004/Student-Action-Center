@@ -2,6 +2,7 @@
 import ErrorState from "./components/ErrorState";
 import LoadingState from "./components/LoadingState";
 import MessagesBanner from "./components/MessagesBanner";
+import SectionErrorBoundary from "./components/SectionErrorBoundary";
 import StudentList from "./components/StudentList";
 import StudentProfile from "./components/StudentProfile";
 import TaskList from "./components/TaskList";
@@ -21,7 +22,9 @@ function App() {
   if (!actionCenterState.selectedStudentId) {
     return (
       <main className="app-shell">
-        <StudentList students={actionCenterState.students} onStudentSelect={actionCenterState.selectStudent} />
+        <SectionErrorBoundary fallback={<p className="task-error">Student list unavailable.</p>}>
+          <StudentList students={actionCenterState.students} onStudentSelect={actionCenterState.selectStudent} />
+        </SectionErrorBoundary>
       </main>
     );
   }
@@ -35,9 +38,14 @@ function App() {
       <button type="button" className="back-button" onClick={actionCenterState.clearSelection}>
         ←
       </button>
-      <StudentProfile student={actionCenterState.actionCenter.student} urgencyLevel={actionCenterState.actionCenter.urgencyLevel} />
-      <MessagesBanner count={actionCenterState.actionCenter.unreadMessageCount} />
-      <TaskList tasks={actionCenterState.actionCenter.tasks} onStatusChange={actionCenterState.updateLocalTaskStatus} />
+      <SectionErrorBoundary fallback={<p className="task-error">Action center unavailable.</p>}>
+        <StudentProfile
+          student={actionCenterState.actionCenter.student}
+          urgencyLevel={actionCenterState.actionCenter.urgencyLevel}
+        />
+        <MessagesBanner count={actionCenterState.actionCenter.unreadMessageCount} />
+        <TaskList tasks={actionCenterState.actionCenter.tasks} onStatusChange={actionCenterState.updateLocalTaskStatus} />
+      </SectionErrorBoundary>
     </main>
   );
 }
