@@ -1,0 +1,318 @@
+/* Defines the global visual system for the counselor dashboard. */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+  --color-bg: #f4f3f0;
+  --color-surface: #ffffff;
+  --color-text: #1a1a1a;
+  --color-muted: #676761;
+  --color-border: #d6d2c8;
+  --color-high: #c0392b;
+  --color-medium: #e67e22;
+  --color-low: #27ae60;
+  --font-primary: "Poppins", Arial, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-primary);
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--color-text);
+  border-radius: 4px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  padding: var(--space-2) var(--space-3);
+}
+
+button:hover {
+  background: #ece9e0;
+}
+
+.app-shell,
+.state-shell {
+  width: min(100% - 32px, 860px);
+  margin: 0 auto;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) 0;
+}
+
+.state-shell {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.state-shell--error {
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.student-list-section,
+.profile-section,
+.tasks-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.profile-section {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-4);
+}
+
+.student-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.student-list__row {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+  padding: var(--space-3);
+  text-align: left;
+  width: 100%;
+}
+
+.student-list__row:hover {
+  background: #ece9e0;
+}
+
+.student-list__identity {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.student-list__identity strong {
+  font-weight: 700;
+}
+
+.student-list__meta {
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.profile-heading,
+.profile-meta,
+.section-heading,
+.task-card__topline,
+.task-card__controls {
+  align-items: center;
+  display: flex;
+}
+
+.profile-heading,
+.section-heading,
+.task-card__topline {
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.profile-meta {
+  color: var(--color-muted);
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+.messages-banner {
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+  padding-top: var(--space-3);
+}
+
+.back-button {
+  align-self: flex-start;
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: var(--space-2) var(--space-3);
+}
+
+.urgency-badge {
+  border-left: 3px solid currentColor;
+  display: inline-flex;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  padding-left: var(--space-2);
+}
+
+.urgency-badge--high {
+  color: var(--color-high);
+}
+
+.urgency-badge--medium {
+  color: var(--color-medium);
+}
+
+.urgency-badge--low {
+  color: var(--color-low);
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.task-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.task-card--complete {
+  opacity: 0.5;
+}
+
+.task-card--complete h3 {
+  text-decoration: line-through;
+}
+
+.task-card__controls {
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: space-between;
+}
+
+.due-date {
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.due-date--past {
+  color: var(--color-high);
+  font-weight: 700;
+}
+
+select {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  color: var(--color-text);
+  min-width: 150px;
+  padding: 6px var(--space-2);
+}
+
+select:disabled {
+  opacity: 0.65;
+}
+
+.task-error {
+  color: var(--color-high);
+  font-size: 0.85rem;
+}
+
+.visually-hidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+  }
+
+  .app-shell,
+  .state-shell {
+    width: min(100% - 20px, 860px);
+  }
+
+  .profile-heading,
+  .section-heading,
+  .student-list__row,
+  .task-card__topline,
+  .task-card__controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .due-date {
+    white-space: normal;
+  }
+
+  select {
+    width: 100%;
+  }
+
+  .student-list__meta {
+    white-space: normal;
+  }
+}
